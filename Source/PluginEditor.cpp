@@ -101,6 +101,7 @@ SpatialLabEditor::SpatialLabEditor(SpatialLabProcessor& p, const juce::File& set
     setSize(validSize ? savedWidth : 1504, validSize ? savedHeight : 846);
     const int savedLook=guiSettings->getIntValue("look",0);
     setLook(savedLook>=0 && savedLook<=2?savedLook:0,false);
+    browser.restoreView(guiSettings->getIntValue("browserExpanded",15),static_cast<float>(guiSettings->getDoubleValue("browserScroll",0)));
     browser.syncSelection(selectedRoom());
     processor.gui.peak.store(0, std::memory_order_relaxed);
     processor.gui.observing.store(true, std::memory_order_relaxed);
@@ -111,6 +112,8 @@ SpatialLabEditor::SpatialLabEditor(SpatialLabProcessor& p, const juce::File& set
 SpatialLabEditor::~SpatialLabEditor()
 {
     stopTimer();
+    guiSettings->setValue("browserExpanded", browser.expansionMask());
+    guiSettings->setValue("browserScroll", static_cast<double>(browser.getScrollOffset()));
     guiSettings->setValue("windowWidth", getWidth());
     guiSettings->setValue("windowHeight", getHeight());
     guiSettings->saveIfNeeded();

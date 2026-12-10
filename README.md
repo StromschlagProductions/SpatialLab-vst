@@ -1,5 +1,7 @@
 # SPATIAL LAB – Audio Drama Spatial Environments
 
+Aktuell: **1.5** · [Änderungen und Hinweise](docs/releases/1.5.md)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dunkel.png">
   <img src="docs/logo-hell.png" alt="Stromschlag Audio" height="64">

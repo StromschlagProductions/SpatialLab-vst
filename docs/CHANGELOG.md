@@ -1,3 +1,7 @@
+## 1.5
+
+Siehe [Versionshinweise](releases/1.5.md): Tastaturbedienung und gespeicherte Browseransicht; Raum-DSP unverändert.
+
 # Changes
 
 ## 1.4 — Pegelkorrektur und Outdoor-Hörbarkeit

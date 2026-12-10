@@ -63,6 +63,17 @@ int main()
             require(original == oldFile.getFile().loadFileAsString(), "Migration changed legacy file");
         }
         {
+            PresetBrowser browser;browser.setSize(500,350);int selected=-1;
+            browser.onRoomSelected=[&](int room){selected=room;browser.syncSelection(room);};browser.syncSelection(0);
+            require(browser.keyPressed(juce::KeyPress(juce::KeyPress::downKey)) && selected==1,"Keyboard next room failed");
+            require(browser.keyPressed(juce::KeyPress(juce::KeyPress::endKey)) && selected==25,"Keyboard last room failed");
+            require(browser.keyPressed(juce::KeyPress(juce::KeyPress::homeKey)) && selected==0,"Keyboard first room failed");
+            browser.keyPressed(juce::KeyPress(juce::KeyPress::leftKey));require(!browser.isExpanded(0),"Keyboard collapse failed");
+            const int mask=browser.expansionMask();PresetBrowser restored;restored.setSize(500,350);restored.restoreView(mask,0);
+            require(restored.expansionMask()==mask,"Browser view state lost");
+            browser.keyPressed(juce::KeyPress(juce::KeyPress::rightKey));require(browser.isExpanded(0),"Keyboard expand failed");
+        }
+        {
             std::vector<std::unique_ptr<SpatialLabProcessor>> processors;
             for (int i=0;i<32;++i) { auto p=std::make_unique<SpatialLabProcessor>(); p->prepareToPlay(48000,128); processors.push_back(std::move(p)); }
             juce::AudioBuffer<float> audio(2,128); juce::MidiBuffer midi;

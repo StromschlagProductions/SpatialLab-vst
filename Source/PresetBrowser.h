@@ -10,6 +10,8 @@ public:
     PresetBrowser()
     {
         setName("Preset-Browser");
+        setWantsKeyboardFocus(true);
+        setDescription(juce::String::fromUTF8("Raumauswahl: Pfeiltasten, Pos1/Ende, Enter; links/rechts klappt die Kategorie."));
         setMouseCursor(juce::MouseCursor::PointingHandCursor);
         rebuildRows();
     }
@@ -24,6 +26,7 @@ public:
     void syncSelection(int room)
     {
         selected = juce::jlimit(0, spatiallab::roomCount - 1, room);
+        setTitle(juce::String::fromUTF8(spatiallab::roomNames[selected]));
         revealRoom(selected);
         repaint();
     }
@@ -46,6 +49,33 @@ public:
             }
     }
 
+    int expansionMask() const
+    { int mask=0; for(int i=0;i<4;++i)if(expanded[static_cast<std::size_t>(i)])mask|=1<<i; return mask; }
+    void restoreView(int mask,float offset)
+    { for(int i=0;i<4;++i)expanded[static_cast<std::size_t>(i)]=(mask&(1<<i))!=0; rebuildRows(); scroll=std::isfinite(offset)?offset:0;clampScroll();repaint(); }
+    bool keyPressed(const juce::KeyPress& key) override
+    {
+        const int code=key.getKeyCode();
+        int next=selected<0?0:selected;
+        if(code==juce::KeyPress::upKey) --next;
+        else if(code==juce::KeyPress::downKey) ++next;
+        else if(code==juce::KeyPress::homeKey) next=0;
+        else if(code==juce::KeyPress::endKey) next=spatiallab::roomCount-1;
+        else if(code==juce::KeyPress::leftKey || code==juce::KeyPress::rightKey)
+        {
+            for(int i=0;i<4;++i)if(next>=groups[i].first && next<groups[i].end)
+                expanded[static_cast<std::size_t>(i)]=code==juce::KeyPress::rightKey;
+            rebuildRows();clampScroll();repaint();return true;
+        }
+        else if(code!=juce::KeyPress::returnKey && code!=juce::KeyPress::spaceKey) return false;
+        next=juce::jlimit(0,spatiallab::roomCount-1,next);
+        if(next!=selected && onRoomSelected)onRoomSelected(next);
+        else {revealRoom(next);repaint();}
+        return true;
+    }
+    void focusGained(FocusChangeType) override {repaint();}
+    void focusLost(FocusChangeType) override {repaint();}
+
     juce::Rectangle<float> roomBounds(int room) const { return boundsFor(room, -1); }
     juce::Rectangle<float> categoryBounds(int category) const { return boundsFor(-1, category); }
     void resized() override { clampScroll(); }
@@ -56,6 +86,8 @@ public:
         const auto ink=classicLook?theme.text:amber;
         const auto accent=classicLook?theme.accent:amber;
         g.fillAll(classicLook?theme.panel:juce::Colour(0xff090805));
+        {
+        juce::Graphics::ScopedSaveState saved(g);
         g.addTransform(juce::AffineTransform::scale(factor()));
         const float height = visibleHeight(), width=logicalWidth();
         for (int i = 0; i < rowCount; ++i)
@@ -98,11 +130,14 @@ public:
             const float thumbY = scroll / maxScroll() * (height - thumbHeight);
             g.setColour(accent.withAlpha(.7f)); g.fillRoundedRectangle(width-9,thumbY,5,thumbHeight,2);
         }
+        }
+        if(hasKeyboardFocus(true)) { g.setColour(juce::Colour(0xffff9a35));g.drawRect(getLocalBounds(),2); }
     }
 
     void mouseDown(const juce::MouseEvent& e) override
     {
         if (!e.mods.isLeftButtonDown()) return;
+        if(isShowing())grabKeyboardFocus();
         const auto p = e.position / factor();
         if (p.x >= logicalWidth()-13 && maxScroll() > 0)
         {
