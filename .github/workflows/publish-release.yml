@@ -37,7 +37,9 @@ jobs:
           if gh api "repos/$GH_REPO/git/ref/tags/$RELEASE_TAG" >/dev/null 2>&1; then
             echo "Tag $RELEASE_TAG exists"
           else
-            SHA=$(gh api "repos/$GH_REPO/actions/runs/$ACCEPTANCE_RUN" --jq .head_sha)
+            SHA="$GITHUB_SHA"
+            # Include reviewed release notes/captures. The later build-input hash check
+            # still requires byte-identical tested source, tools, artwork and build config.
             gh api -X POST "repos/$GH_REPO/git/refs" -f ref="refs/tags/$RELEASE_TAG" -f sha="$SHA"
             echo "Created $RELEASE_TAG at $SHA (commit of acceptance run $ACCEPTANCE_RUN)"
           fi
