@@ -1,36 +1,36 @@
 {
-  "version": "1.4",
-  "internal_version": "1.4.0",
+  "version": "1.5",
+  "internal_version": "1.5.0",
   "subtitle": "Audio Drama Spatial Environments",
-  "manufacturer_line": "STROMSCHLAG AUDIO · v1.4",
-  "source_run": "44322843587",
+  "manufacturer_line": "STROMSCHLAG AUDIO · v1.5",
+  "source_run": "48501288553",
   "capture": "actual JUCE editor, native Windows desktop",
   "screenshots": [
     {
       "look": "retro-i",
       "path": "docs/oberflaeche-retro-neu.png",
-      "sha256": "7c59e16db6742c51e463a4b48fd2703f5ab80a4212d47d1b1135a015d8f300f7",
+      "sha256": "41027ee8d75b25c21308ae69f9675566542e93c14710d4aeef67ed0f66e3817f",
       "width": 1504,
       "height": 846
     },
     {
       "look": "retro-iv",
       "path": "docs/oberflaeche-retro.png",
-      "sha256": "ef39b39be1f33b7f448a2f7cd14d4172accad28e30541c0360e5704e67cd4c1f",
+      "sha256": "48ff52aebe14925b78778c1c0168304e450ab62d04005bc877c3df03668ef5b9",
       "width": 1504,
       "height": 846
     },
     {
       "look": "classic-dark",
       "path": "docs/oberflaeche-dunkel.png",
-      "sha256": "b8be6a40954bf01e05fdae39b3ffb558042a60554ff1c4b87c1231402568d304",
+      "sha256": "95edebdc3d859581faab38a7a4b09be2fd30f6f322b930e3f98bb38cd14ef18f",
       "width": 1504,
       "height": 846
     },
     {
       "look": "classic-light",
       "path": "docs/oberflaeche-hell.png",
-      "sha256": "c22c6cd5f82fc2d4fd4b9f86b8865f113a38983d6010097ea1dec0e16e23b0c3",
+      "sha256": "cc586a6613a5c5e9162cc4cd578ad27898ded8955937ff4142967551e2d3dcd2",
       "width": 1504,
       "height": 846
     }
